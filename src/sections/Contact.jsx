@@ -9,6 +9,8 @@ import {
   AlertCircle,
   Loader2,
   ArrowUpRight,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 import { personalInfo, navigationLinks } from '../data/portfolio';
@@ -28,6 +30,19 @@ export default memo(function Contact() {
 
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API fallback ignored if unavailable
+    }
+  };
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -124,22 +139,42 @@ export default memo(function Contact() {
             ref={infoRef}
             className="reveal-group-stagger lg:col-span-5 space-y-4"
           >
-            {/* Email Card */}
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="reveal-child glass-card glass-card-hover rounded-2xl p-5 flex items-center gap-4 group block"
-            >
-              <div className="p-3 rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">Email</p>
-                <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
-                  {personalInfo.email}
-                </p>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors" />
-            </a>
+            {/* Email Card with Quick Copy */}
+            <div className="reveal-child glass-card glass-card-hover rounded-2xl p-5 flex items-center gap-4 group">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="flex items-center gap-4 flex-1 min-w-0"
+              >
+                <div className="p-3 rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">Email</p>
+                  <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
+                    {personalInfo.email}
+                  </p>
+                </div>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 dark:bg-[#0D1122] dark:hover:bg-indigo-500/20 text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-cyan-300 border border-slate-200 dark:border-indigo-500/25 transition-colors shrink-0 cursor-pointer"
+                aria-label="Copy email address"
+                title="Copy email address"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
 
             {/* Phone Card */}
             <a

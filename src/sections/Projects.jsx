@@ -1,5 +1,5 @@
 import React, { useState, memo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
   ExternalLink,
@@ -182,8 +182,8 @@ function CompactProjectCard({ project, onOpenModal }) {
           }`}
         />
 
-        {/* Optional Top Preview Image (Only rendered if project.image exists) */}
-        {project.image && (
+        {/* Optional Top Preview Image OR Data-Driven Architecture Strip when no image */}
+        {project.image ? (
           <div
             onClick={() => onOpenModal(project)}
             className="relative aspect-[16/9] overflow-hidden border-b border-slate-200/80 dark:border-indigo-500/15 bg-slate-100 dark:bg-[#070913] cursor-pointer group/img"
@@ -203,6 +203,36 @@ function CompactProjectCard({ project, onOpenModal }) {
               </span>
             </div>
           </div>
+        ) : (
+          project.pipelineSteps &&
+          project.pipelineSteps.length > 0 && (
+            <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-slate-200/80 dark:border-indigo-500/15 bg-slate-50/75 dark:bg-[#0A0D1C]/75">
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400 flex items-center gap-1.5">
+                  <Terminal className="w-3.5 h-3.5" />
+                  Core Architecture Modules
+                </span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {project.pipelineSteps.length} Stages
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {project.pipelineSteps.slice(0, 4).map((stage) => (
+                  <div
+                    key={stage.step}
+                    className="px-3 py-2 rounded-xl bg-white dark:bg-[#11162B] border border-slate-200/80 dark:border-indigo-500/20"
+                  >
+                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                      {stage.step}. {stage.title}
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {stage.subtitle}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
         )}
 
         <div className="p-5 sm:p-6 space-y-4">
@@ -374,33 +404,44 @@ export default memo(function Projects() {
         </div>
 
         {/* Featured Project Spotlight */}
-        {featuredProjects.length > 0 && (
-          <div className="space-y-6">
-            {featuredProjects.map((project) => (
-              <FeaturedProjectCard
-                key={project.id}
-                project={project}
-                onOpenModal={setActiveModalProject}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Compact Multi-Column Project Grid */}
-        {gridProjects.length > 0 && (
-          <div
-            ref={gridRef}
-            className="reveal-group-stagger grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedFilter}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="space-y-8"
           >
-            {gridProjects.map((project) => (
-              <CompactProjectCard
-                key={project.id}
-                project={project}
-                onOpenModal={setActiveModalProject}
-              />
-            ))}
-          </div>
-        )}
+            {featuredProjects.length > 0 && (
+              <div className="space-y-6">
+                {featuredProjects.map((project) => (
+                  <FeaturedProjectCard
+                    key={project.id}
+                    project={project}
+                    onOpenModal={setActiveModalProject}
+                  />
+                ))}
+              </div>
+            )}
+
+            {/* Compact Multi-Column Project Grid */}
+            {gridProjects.length > 0 && (
+              <div
+                ref={gridRef}
+                className="reveal-group-stagger is-revealed grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
+              >
+                {gridProjects.map((project) => (
+                  <CompactProjectCard
+                    key={project.id}
+                    project={project}
+                    onOpenModal={setActiveModalProject}
+                  />
+                ))}
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
 
       </div>
 

@@ -165,6 +165,7 @@ export default memo(function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`relative px-3.5 py-1.5 text-sm font-medium rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-cyan-400 ${
                   isActive
                     ? 'text-indigo-700 dark:text-white'
