@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:analyze": "vite build --mode analyze",
     "lint": "oxlint",
     "typecheck": "tsc -p jsconfig.json --noEmit",
     "test": "vitest run",
@@ -52,6 +53,7 @@
     "lint-staged": "^17.6.3",
     "oxlint": "^1.81.0",
     "prettier": "^3.10.2",
+    "rollup-plugin-visualizer": "^7.3.0",
     "sharp": "^0.35.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
