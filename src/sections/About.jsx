@@ -16,22 +16,26 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const STAT_THEMES = {
   gpa: {
-    iconWrap: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 border-indigo-200 dark:border-indigo-400/25',
+    iconWrap:
+      'bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 border-indigo-200 dark:border-indigo-400/25',
     label: 'text-indigo-600 dark:text-indigo-300',
     topBar: 'from-indigo-500 to-violet-500',
   },
   rank: {
-    iconWrap: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 border-amber-200 dark:border-amber-400/25',
+    iconWrap:
+      'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 border-amber-200 dark:border-amber-400/25',
     label: 'text-amber-600 dark:text-amber-300',
     topBar: 'from-amber-400 to-orange-500',
   },
   project_grade: {
-    iconWrap: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-200 dark:border-emerald-400/25',
+    iconWrap:
+      'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-200 dark:border-emerald-400/25',
     label: 'text-emerald-600 dark:text-emerald-300',
     topBar: 'from-emerald-400 to-teal-500',
   },
   platforms: {
-    iconWrap: 'bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400 border-cyan-200 dark:border-cyan-400/25',
+    iconWrap:
+      'bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400 border-cyan-200 dark:border-cyan-400/25',
     label: 'text-cyan-600 dark:text-cyan-300',
     topBar: 'from-cyan-400 to-indigo-500',
   },
@@ -50,12 +54,8 @@ export default memo(function About() {
   };
 
   return (
-    <section
-      id="about"
-      className="relative py-14 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
-    >
+    <section id="about" className="relative py-14 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="max-w-6xl mx-auto space-y-8">
-
         {/* Section Header */}
         <div className="text-center sm:text-left space-y-1.5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-indigo-600 dark:text-cyan-400 uppercase">
@@ -103,9 +103,7 @@ export default memo(function About() {
                         <span>{stat.value}</span>
                       )}
                     </div>
-                    <p className={`text-xs font-bold mt-1 ${theme.label}`}>
-                      {stat.label}
-                    </p>
+                    <p className={`text-xs font-bold mt-1 ${theme.label}`}>{stat.label}</p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
                       {stat.description}
                     </p>
@@ -189,7 +187,9 @@ export default memo(function About() {
                 {aboutData.languages.map((lang) => (
                   <div key={lang.name} className="space-y-1">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-semibold text-slate-800 dark:text-white">{lang.name}</span>
+                      <span className="font-semibold text-slate-800 dark:text-white">
+                        {lang.name}
+                      </span>
                       <span className="text-slate-500 dark:text-slate-400">{lang.level}</span>
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#0D1122] overflow-hidden">
@@ -204,7 +204,6 @@ export default memo(function About() {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

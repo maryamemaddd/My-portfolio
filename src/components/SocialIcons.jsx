@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function GithubIcon({ className = "w-5 h-5", ...props }) {
+export function GithubIcon({ className = 'w-5 h-5', ...props }) {
   return (
     <svg
       role="img"
@@ -16,7 +16,7 @@ export function GithubIcon({ className = "w-5 h-5", ...props }) {
   );
 }
 
-export function LinkedinIcon({ className = "w-5 h-5", ...props }) {
+export function LinkedinIcon({ className = 'w-5 h-5', ...props }) {
   return (
     <svg
       role="img"

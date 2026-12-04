@@ -28,9 +28,7 @@ export default memo(function Navbar() {
     const attachObserver = () => {
       if (observer) observer.disconnect();
 
-      const elements = sectionIds
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
+      const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
       if (elements.length === 0) return;
 

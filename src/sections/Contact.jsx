@@ -104,17 +104,15 @@ export default memo(function Contact() {
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       console.error('EmailJS Error:', err);
-      handleMailtoFallback('Direct delivery encountered an issue. Redirecting to your mail client...');
+      handleMailtoFallback(
+        'Direct delivery encountered an issue. Redirecting to your mail client...'
+      );
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="relative pt-14 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden"
-    >
+    <section id="contact" className="relative pt-14 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="max-w-6xl mx-auto space-y-10">
-
         {/* Section Header */}
         <div className="text-center sm:text-left space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-indigo-600 dark:text-cyan-400 uppercase">
@@ -127,18 +125,15 @@ export default memo(function Contact() {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl pt-2">
-            Have an internship or role in AI/ML or Full-Stack Development, an exciting project, or want to connect? Send a message or reach out directly!
+            Have an internship or role in AI/ML or Full-Stack Development, an exciting project, or
+            want to connect? Send a message or reach out directly!
           </p>
         </div>
 
         {/* Contact Grid: Info Cards (5 cols) & Form (7 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
           {/* Left Column: Direct Info Cards (5 cols) */}
-          <div
-            ref={infoRef}
-            className="reveal-group-stagger lg:col-span-5 space-y-4"
-          >
+          <div ref={infoRef} className="reveal-group-stagger lg:col-span-5 space-y-4">
             {/* Email Card with Quick Copy */}
             <div className="reveal-child glass-card glass-card-hover rounded-2xl p-5 flex items-center gap-4 group">
               <a
@@ -149,7 +144,9 @@ export default memo(function Contact() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">Email</p>
+                  <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">
+                    Email
+                  </p>
                   <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
                     {personalInfo.email}
                   </p>
@@ -185,7 +182,9 @@ export default memo(function Contact() {
                 <Phone className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">Phone</p>
+                <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">
+                  Phone
+                </p>
                 <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
                   {personalInfo.phone}
                 </p>
@@ -199,7 +198,9 @@ export default memo(function Contact() {
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">Location</p>
+                <p className="text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">
+                  Location
+                </p>
                 <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                   {personalInfo.location}
                 </p>
@@ -237,10 +238,7 @@ export default memo(function Contact() {
           </div>
 
           {/* Right Column: Contact Form (7 cols) */}
-          <div
-            ref={formContainerRef}
-            className="reveal-item lg:col-span-7"
-          >
+          <div ref={formContainerRef} className="reveal-item lg:col-span-7">
             <div className="glass-card rounded-3xl overflow-hidden relative">
               <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-violet-500 to-cyan-400" />
               <div className="p-5 sm:p-6">
@@ -255,7 +253,10 @@ export default memo(function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div className="space-y-1.5">
-                      <label htmlFor="name" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                      <label
+                        htmlFor="name"
+                        className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+                      >
                         Your Name <span className="text-indigo-600 dark:text-cyan-400">*</span>
                       </label>
                       <input
@@ -272,7 +273,10 @@ export default memo(function Contact() {
 
                     {/* Email */}
                     <div className="space-y-1.5">
-                      <label htmlFor="email" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                      <label
+                        htmlFor="email"
+                        className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+                      >
                         Your Email <span className="text-indigo-600 dark:text-cyan-400">*</span>
                       </label>
                       <input
@@ -290,7 +294,10 @@ export default memo(function Contact() {
 
                   {/* Subject */}
                   <div className="space-y-1.5">
-                    <label htmlFor="subject" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label
+                      htmlFor="subject"
+                      className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+                    >
                       Subject
                     </label>
                     <input
@@ -306,7 +313,10 @@ export default memo(function Contact() {
 
                   {/* Message */}
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label
+                      htmlFor="message"
+                      className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+                    >
                       Message <span className="text-indigo-600 dark:text-cyan-400">*</span>
                     </label>
                     <textarea
@@ -324,26 +334,45 @@ export default memo(function Contact() {
                   {/* Status Messages */}
                   {status === 'success' && (
                     <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center gap-3 text-xs sm:text-sm text-emerald-700 dark:text-emerald-300">
-                      <svg className="w-5 h-5 text-emerald-500 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <svg
+                        className="w-5 h-5 text-emerald-500 dark:text-emerald-400 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
-                      <span>Thank you! Your message has been sent successfully. I&apos;ll get back to you shortly.</span>
+                      <span>
+                        Thank you! Your message has been sent successfully. I&apos;ll get back to
+                        you shortly.
+                      </span>
                     </div>
                   )}
 
                   {status === 'fallback' && (
                     <div className="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-400/40 flex items-center gap-3 text-xs sm:text-sm text-indigo-700 dark:text-cyan-300">
-                      <svg className="w-5 h-5 text-indigo-600 dark:text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <svg
+                        className="w-5 h-5 text-indigo-600 dark:text-cyan-300 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
-                      <span>{errorMessage || 'Email draft opened in your default email application.'}</span>
+                      <span>
+                        {errorMessage || 'Email draft opened in your default email application.'}
+                      </span>
                     </div>
                   )}
 
                   {status === 'error' && (
                     <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 flex items-center gap-3 text-xs sm:text-sm text-rose-700 dark:text-rose-300">
                       <AlertCircle className="w-5 h-5 text-rose-500 dark:text-rose-400 shrink-0" />
-                      <span>{errorMessage || 'Something went wrong. Please email me directly.'}</span>
+                      <span>
+                        {errorMessage || 'Something went wrong. Please email me directly.'}
+                      </span>
                     </div>
                   )}
 
@@ -369,7 +398,6 @@ export default memo(function Contact() {
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Footer */}
@@ -390,7 +418,6 @@ export default memo(function Contact() {
             &copy; 2026 {personalInfo.name}. All rights reserved.
           </p>
         </footer>
-
       </div>
     </section>
   );

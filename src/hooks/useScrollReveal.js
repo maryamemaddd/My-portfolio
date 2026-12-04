@@ -83,5 +83,3 @@ export function useScrollReveal(onReveal) {
 
   return ref;
 }
-
-

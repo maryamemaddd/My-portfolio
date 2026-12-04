@@ -95,9 +95,10 @@ export default function App() {
     window.addEventListener('mousemove', onIntent, { passive: true, once: true });
 
     // Relaxed idle callback fallback
-    const idleTimer = typeof window !== 'undefined' && 'requestIdleCallback' in window
-      ? window.requestIdleCallback(prefetch, { timeout: 4500 })
-      : setTimeout(prefetch, 4000);
+    const idleTimer =
+      typeof window !== 'undefined' && 'requestIdleCallback' in window
+        ? window.requestIdleCallback(prefetch, { timeout: 4500 })
+        : setTimeout(prefetch, 4000);
 
     return () => {
       window.removeEventListener('scroll', onIntent);
@@ -165,23 +166,68 @@ export default function App() {
         <Hero />
 
         {/* Lazy-loaded Below-The-Fold Sections with Dedicated Reserved-Height Skeletons */}
-        <Suspense fallback={<SectionSkeleton id="about" minHeight="540px" title="About Me" badge="Profile Overview" />}>
+        <Suspense
+          fallback={
+            <SectionSkeleton
+              id="about"
+              minHeight="540px"
+              title="About Me"
+              badge="Profile Overview"
+            />
+          }
+        >
           <About />
         </Suspense>
 
-        <Suspense fallback={<SectionSkeleton id="skills" minHeight="620px" title="Skills & Expertise" badge="Core Competencies" />}>
+        <Suspense
+          fallback={
+            <SectionSkeleton
+              id="skills"
+              minHeight="620px"
+              title="Skills & Expertise"
+              badge="Core Competencies"
+            />
+          }
+        >
           <Skills />
         </Suspense>
 
-        <Suspense fallback={<SectionSkeleton id="projects" minHeight="960px" title="Featured Projects" badge="Engineered Solutions" />}>
+        <Suspense
+          fallback={
+            <SectionSkeleton
+              id="projects"
+              minHeight="960px"
+              title="Featured Projects"
+              badge="Engineered Solutions"
+            />
+          }
+        >
           <Projects />
         </Suspense>
 
-        <Suspense fallback={<SectionSkeleton id="education-achievements" minHeight="860px" title="Education & Achievements" badge="Academic Excellence & Recognition" />}>
+        <Suspense
+          fallback={
+            <SectionSkeleton
+              id="education-achievements"
+              minHeight="860px"
+              title="Education & Achievements"
+              badge="Academic Excellence & Recognition"
+            />
+          }
+        >
           <EducationAchievements />
         </Suspense>
 
-        <Suspense fallback={<SectionSkeleton id="contact" minHeight="680px" title="Contact Me" badge="Get In Touch" />}>
+        <Suspense
+          fallback={
+            <SectionSkeleton
+              id="contact"
+              minHeight="680px"
+              title="Contact Me"
+              badge="Get In Touch"
+            />
+          }
+        >
           <Contact />
         </Suspense>
       </main>
@@ -191,4 +237,3 @@ export default function App() {
     </div>
   );
 }
-

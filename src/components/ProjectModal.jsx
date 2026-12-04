@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle, Calendar, UserCheck, Maximize2, Layers, ChevronRight } from 'lucide-react';
+import {
+  X,
+  ExternalLink,
+  CheckCircle,
+  Calendar,
+  UserCheck,
+  Maximize2,
+  Layers,
+  ChevronRight,
+} from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 
 export default function ProjectModal({ project, isOpen, onClose }) {
@@ -102,13 +111,18 @@ export default function ProjectModal({ project, isOpen, onClose }) {
               {project.role && (
                 <div className="flex items-center gap-2">
                   <UserCheck className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0" />
-                  <span><strong className="text-slate-900 dark:text-white">Role:</strong> {project.role}</span>
+                  <span>
+                    <strong className="text-slate-900 dark:text-white">Role:</strong> {project.role}
+                  </span>
                 </div>
               )}
               {project.period && (
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0" />
-                  <span><strong className="text-slate-900 dark:text-white">Timeline:</strong> {project.period}</span>
+                  <span>
+                    <strong className="text-slate-900 dark:text-white">Timeline:</strong>{' '}
+                    {project.period}
+                  </span>
                 </div>
               )}
             </div>
@@ -131,7 +145,10 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 </h4>
                 <ul className="space-y-2.5">
                   {project.highlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                    >
                       <CheckCircle className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                       <span>{highlight}</span>
                     </li>
@@ -270,7 +287,8 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             )}
 
             {/* Results & Metrics */}
-            {(project.results || (Array.isArray(project.metrics) && project.metrics.length > 0)) && (
+            {(project.results ||
+              (Array.isArray(project.metrics) && project.metrics.length > 0)) && (
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#11162B] border border-slate-200/80 dark:border-indigo-500/20 space-y-2.5">
                 <h4 className="font-heading text-xs uppercase tracking-wider text-indigo-600 dark:text-cyan-400 font-bold">
                   Results &amp; Key Metrics
@@ -283,9 +301,16 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 {Array.isArray(project.metrics) && project.metrics.length > 0 && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
                     {project.metrics.map((metric, mIdx) => (
-                      <div key={mIdx} className="p-3 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-indigo-500/20 text-center">
-                        <span className="block text-base sm:text-lg font-extrabold gradient-text-vibrant font-heading">{metric.value}</span>
-                        <span className="text-[11px] text-slate-600 dark:text-slate-400">{metric.label}</span>
+                      <div
+                        key={mIdx}
+                        className="p-3 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-indigo-500/20 text-center"
+                      >
+                        <span className="block text-base sm:text-lg font-extrabold gradient-text-vibrant font-heading">
+                          {metric.value}
+                        </span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400">
+                          {metric.label}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -300,7 +325,9 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   <h4 className="font-heading text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
                     Interface &amp; Visual Gallery
                   </h4>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">Click image to inspect full size</span>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Click image to inspect full size
+                  </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {project.gallery.map((item, gIdx) => {
@@ -322,7 +349,8 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                           />
                           <div className="absolute inset-0 bg-slate-950/35 opacity-0 group-hover/gal:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-[#0D1122]/95 text-[11px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 shadow-md">
-                              <Maximize2 className="w-3 h-3 text-indigo-600 dark:text-cyan-400" /> Inspect Full Size
+                              <Maximize2 className="w-3 h-3 text-indigo-600 dark:text-cyan-400" />{' '}
+                              Inspect Full Size
                             </span>
                           </div>
                         </div>

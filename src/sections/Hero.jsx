@@ -43,10 +43,8 @@ export default memo(function Hero() {
       className="relative min-h-[82vh] flex flex-col justify-center pt-24 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10 my-auto">
-
         {/* Left Column: Typography & CTAs (7 cols) */}
         <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-
           {/* Availability Pill */}
           <div className="hero-in-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-400/30 text-xs sm:text-sm font-semibold text-indigo-700 dark:text-cyan-300 shadow-sm">
             <span className="relative flex h-2 w-2">
@@ -62,9 +60,7 @@ export default memo(function Hero() {
               <span className="block text-2xl sm:text-3xl font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
                 Hi, I&apos;m
               </span>
-              <span className="gradient-text inline-block">
-                {personalInfo.name}
-              </span>
+              <span className="gradient-text inline-block">{personalInfo.name}</span>
             </h1>
 
             {/* Dynamic Role Pill */}
@@ -152,12 +148,12 @@ export default memo(function Hero() {
         {/* Right Column: Spotlight Portrait & Floating Badges (5 cols) */}
         <div className="lg:col-span-5 flex justify-center items-center relative hero-in-photo py-3">
           <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-[300px] md:h-[300px] flex items-center justify-center">
-
             {/* Ambient Halo */}
             <div
               className="absolute -inset-6 rounded-full pointer-events-none opacity-75 dark:opacity-90"
               style={{
-                background: 'radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(6, 182, 212, 0.14) 45%, transparent 72%)',
+                background:
+                  'radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(6, 182, 212, 0.14) 45%, transparent 72%)',
               }}
             />
 
@@ -201,10 +197,8 @@ export default memo(function Hero() {
                 CS Grad · GPA 3.38 (A-)
               </span>
             </div>
-
           </div>
         </div>
-
       </div>
 
       {/* Scroll Prompt */}

@@ -25,7 +25,6 @@ export default memo(function EducationAchievements() {
       className="relative py-14 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto space-y-10">
-
         {/* Section Header */}
         <div className="text-center sm:text-left space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-indigo-600 dark:text-cyan-400 uppercase">
@@ -38,13 +37,13 @@ export default memo(function EducationAchievements() {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl pt-2">
-            Computer Science degree, national innovation honors, and specialized engineering certifications.
+            Computer Science degree, national innovation honors, and specialized engineering
+            certifications.
           </p>
         </div>
 
         {/* Two-Column Grid: Education (Left) & Awards (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
           {/* Column 1: Education Card (6 cols) */}
           <div
             ref={eduRef}
@@ -151,10 +150,13 @@ export default memo(function EducationAchievements() {
                     <div className="space-y-1">
                       <h4 className="font-heading text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <Medal className="w-5 h-5 text-amber-500 dark:text-amber-400 shrink-0" />
-                        <span>{award.title} — {award.event}</span>
+                        <span>
+                          {award.title} — {award.event}
+                        </span>
                       </h4>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                        {award.issuer} • <span className="text-slate-500 dark:text-slate-400">{award.date}</span>
+                        {award.issuer} •{' '}
+                        <span className="text-slate-500 dark:text-slate-400">{award.date}</span>
                       </p>
                     </div>
 
@@ -166,7 +168,10 @@ export default memo(function EducationAchievements() {
                     {/* Bullet Points */}
                     <ul className="space-y-2.5 pt-1">
                       {award.details.map((point, pIdx) => (
-                        <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li
+                          key={pIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                        >
                           <CheckCircle2 className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0 mt-0.5" />
                           <span>{point}</span>
                         </li>
@@ -182,7 +187,6 @@ export default memo(function EducationAchievements() {
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Row 2: Courses & Certifications */}
@@ -256,7 +260,6 @@ export default memo(function EducationAchievements() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

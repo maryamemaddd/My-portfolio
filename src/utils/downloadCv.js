@@ -5,7 +5,7 @@
 export async function downloadCv() {
   try {
     const { cvBase64 } = await import('./cvData');
-    
+
     // Convert base64 to byte array
     const byteCharacters = atob(cvBase64);
     const byteNumbers = new Array(byteCharacters.length);
@@ -14,7 +14,7 @@ export async function downloadCv() {
     }
     const byteArray = new Uint8Array(byteNumbers);
     const blob = new Blob([byteArray], { type: 'application/pdf' });
-    
+
     const blobUrl = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = blobUrl;
@@ -22,7 +22,7 @@ export async function downloadCv() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
+
     // Revoke after a generous delay to allow browser to finish stream
     setTimeout(() => {
       URL.revokeObjectURL(blobUrl);

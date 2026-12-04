@@ -95,7 +95,8 @@ function FeaturedProjectCard({ project, onOpenModal }) {
               </span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-400" />
-                <strong className="text-slate-800 dark:text-slate-200">Period:</strong> {project.period}
+                <strong className="text-slate-800 dark:text-slate-200">Period:</strong>{' '}
+                {project.period}
               </span>
             </div>
 
@@ -105,7 +106,10 @@ function FeaturedProjectCard({ project, onOpenModal }) {
 
             <div className="space-y-2">
               {project.highlights.map((bullet, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div
+                  key={idx}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                >
                   <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                   <span>{bullet}</span>
                 </div>
@@ -155,8 +159,12 @@ function FeaturedProjectCard({ project, onOpenModal }) {
                     key={mIdx}
                     className="p-3 rounded-xl bg-slate-50/95 dark:bg-[#0D1122] border border-slate-200/90 dark:border-indigo-500/20 text-center"
                   >
-                    <p className="text-lg font-heading font-extrabold gradient-text-vibrant">{m.value}</p>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">{m.label}</p>
+                    <p className="text-lg font-heading font-extrabold gradient-text-vibrant">
+                      {m.value}
+                    </p>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
+                      {m.label}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -272,7 +280,10 @@ function CompactProjectCard({ project, onOpenModal }) {
 
           <div className="space-y-2">
             {project.highlights.map((bullet, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div
+                key={idx}
+                className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+              >
                 <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                 <span>{bullet}</span>
               </div>
@@ -352,12 +363,8 @@ export default memo(function Projects() {
   const gridProjects = filteredProjects.filter((p) => !p.featured);
 
   return (
-    <section
-      id="projects"
-      className="relative py-14 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
-    >
+    <section id="projects" className="relative py-14 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="max-w-6xl mx-auto space-y-8">
-
         {/* Section Header & Filter Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div className="space-y-1.5">
@@ -371,7 +378,9 @@ export default memo(function Projects() {
               </h2>
             </div>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl pt-2">
-              Click <strong className="text-slate-800 dark:text-slate-200">Specs &amp; Pipeline</strong> on any project to inspect its full system architecture.
+              Click{' '}
+              <strong className="text-slate-800 dark:text-slate-200">Specs &amp; Pipeline</strong>{' '}
+              on any project to inspect its full system architecture.
             </p>
           </div>
 
@@ -442,7 +451,6 @@ export default memo(function Projects() {
             )}
           </motion.div>
         </AnimatePresence>
-
       </div>
 
       {/* Project Details & Pipeline Modal */}

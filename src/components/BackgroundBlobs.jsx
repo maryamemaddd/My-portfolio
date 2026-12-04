@@ -6,10 +6,7 @@ import React from 'react';
  */
 export default React.memo(function BackgroundBlobs() {
   return (
-    <div
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
-      aria-hidden="true"
-    >
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
       {/* Subtle Dot Grid Pattern (Light & Dark) */}
       <div
         className="absolute inset-0 opacity-[0.38] dark:opacity-0 transition-opacity duration-300"

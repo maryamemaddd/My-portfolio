@@ -45,9 +45,12 @@ function AnimatedCounter({
     }
 
     // Safety guarantee: Ensure final string is set once animation duration elapses
-    setTimeout(() => {
-      if (spanRef.current) spanRef.current.textContent = finalStr;
-    }, (duration * 1000) + 150);
+    setTimeout(
+      () => {
+        if (spanRef.current) spanRef.current.textContent = finalStr;
+      },
+      duration * 1000 + 150
+    );
 
     let startTime = null;
     const step = (timestamp) => {
@@ -77,7 +80,9 @@ function AnimatedCounter({
   return (
     <span ref={containerRef} aria-label={finalStr}>
       <span ref={spanRef}>
-        {prefix}{formatVal(from)}{suffix}
+        {prefix}
+        {formatVal(from)}
+        {suffix}
       </span>
     </span>
   );
