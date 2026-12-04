@@ -1,11 +1,12 @@
-# Developer Portfolio
+# Maryam Emad's Portfolio
 
 [![Live Deployment](https://img.shields.io/badge/Live-maryam--emad.surge.sh-4F46E5?style=for-the-badge)](https://maryam-emad.surge.sh)
+[![CI](https://img.shields.io/github/actions/workflow/status/maryamemaddd/My-portfolio/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/maryamemaddd/My-portfolio/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19.3.0-61DAFB?style=for-the-badge&logo=react&logoColor=000)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.3.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.17-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-Performance-focused, data-driven SPA built with **React 19**, **Vite 8**, **Tailwind CSS 3**, and **Framer Motion 13**.
+My personal portfolio web application built with **React 19**, **Vite 8**, **Tailwind CSS 3**, and **Framer Motion 13**. Engineered by **Maryam Emad Hamdy** for fast initial paint, zero-flash Light/Dark theming, and modular maintainability.
 
 ---
 
