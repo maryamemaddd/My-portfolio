@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Resilient Feature Detection & Instant Theme Init (Zero-Flash) -->
+    <script>
+      document.documentElement.classList.remove('no-js');
+      if (!('IntersectionObserver' in window)) {
+        document.documentElement.classList.add('no-io');
+      }
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <noscript>
+      <style>
+        .reveal-item, .reveal-group, .reveal-group-stagger .reveal-child {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      </style>
+    </noscript>
+    
+    <!-- Primary Meta Tags -->
+    <title>Maryam Emad Hamdy | AI/ML Engineer &amp; Full-Stack Developer</title>
+    <meta name="title" content="Maryam Emad Hamdy | AI/ML Engineer &amp; Full-Stack Developer" />
+    <meta name="description" content="Portfolio of Maryam Emad Hamdy — Computer Science Graduate, AI/ML Engineer &amp; Full-Stack Developer building intelligent ML systems and web applications with Python, React, and Node.js." />
+    <meta name="author" content="Maryam Emad Hamdy" />
+    <meta name="keywords" content="Maryam Emad Hamdy, Machine Learning Engineer, Deep Learning, Full-Stack Developer, AI Developer, React, Node.js, Python, GenoScene, Portfolio" />
+    <meta name="theme-color" content="#0A1128" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://maryam-emad.dev" />
+
+    <!-- Favicon & App Icons (Maryam's Photo) -->
+    <link rel="icon" type="image/png" href="/profile.png" />
+    <link rel="apple-touch-icon" href="/profile.png" />
+
+    <!-- Preload Mobile LCP Hero Image for sub-3s LCP -->
+    <link rel="preload" as="image" href="/profile.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maryam-emad.dev" />
+    <meta property="og:title" content="Maryam Emad Hamdy | AI/ML Engineer &amp; Full-Stack Developer" />
+    <meta property="og:description" content="Portfolio of Maryam Emad Hamdy — Computer Science Graduate, AI/ML Engineer &amp; Full-Stack Developer. 4th Place Nationwide in DIGITOPIA Innovation Competition." />
+    <meta property="og:image" content="https://maryam-emad.dev/og-image.png" />
+    <meta property="og:site_name" content="Maryam Emad Hamdy Portfolio" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://maryam-emad.dev" />
+    <meta property="twitter:title" content="Maryam Emad Hamdy | AI/ML Engineer &amp; Full-Stack Developer" />
+    <meta property="twitter:description" content="Portfolio of Maryam Emad Hamdy — Computer Science Graduate, AI/ML Engineer &amp; Full-Stack Developer. 4th Place Nationwide in DIGITOPIA Innovation Competition." />
+    <meta property="twitter:image" content="https://maryam-emad.dev/og-image.png" />
+
+    <!-- Google Fonts: Asynchronous Zero Render-Blocking Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" />
+    </noscript>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Maryam Emad Hamdy",
+        "jobTitle": "AI/ML Engineer & Full-Stack Developer",
+        "url": "https://maryam-emad.dev",
+        "email": "mailto:maryamemad.nmh@gmail.com",
+        "telephone": "+201032665038",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cairo",
+          "addressCountry": "Egypt"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Modern Academy for Computer Science and Information Technology",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Cairo",
+            "addressCountry": "Egypt"
+          }
+        },
+        "sameAs": [
+          "https://github.com/maryamemaddd",
+          "https://www.linkedin.com/in/maryam-emad-hamdy"
+        ],
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Deep Learning",
+          "Forensic DNA Phenotyping",
+          "Full-Stack Web Development",
+          "React.js",
+          "Node.js",
+          "Python",
+          "Scikit-learn",
+          "TensorFlow"
+        ]
+      }
+    </script>
+  </head>
+  <body class="font-body antialiased selection:bg-indigo-500/25 selection:text-indigo-700 dark:selection:bg-cyan-400/25 dark:selection:text-cyan-200 overflow-x-hidden min-h-screen transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
