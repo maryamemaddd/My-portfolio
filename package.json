@@ -1,7 +1,12 @@
 {
-  "name": "vite-app",
+  "name": "maryam-emad-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "author": "Maryam Emad Hamdy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maryamemaddd/My-portfolio.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
