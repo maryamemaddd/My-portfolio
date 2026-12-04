@@ -1,15 +1,28 @@
 import React, { useRef, memo } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-export default memo(function AnimatedCounter({ 
-  from = 0, 
-  to, 
-  duration = 1.4, 
-  isDecimal = false, 
-  prefix = '', 
+/**
+ * @typedef {Object} AnimatedCounterProps
+ * @property {number} [from]
+ * @property {number | null} [to]
+ * @property {number} [duration]
+ * @property {boolean} [isDecimal]
+ * @property {string} [prefix]
+ * @property {string} [suffix]
+ * @property {string | null} [staticValue]
+ */
+
+/** @param {AnimatedCounterProps} props */
+function AnimatedCounter({
+  from = 0,
+  to,
+  duration = 1.4,
+  isDecimal = false,
+  prefix = '',
   suffix = '',
-  staticValue = null 
+  staticValue = null,
 }) {
+  /** @type {React.MutableRefObject<HTMLSpanElement | null>} */
   const spanRef = useRef(null);
   const hasAnimated = useRef(false);
 
@@ -68,4 +81,6 @@ export default memo(function AnimatedCounter({
       </span>
     </span>
   );
-});
+}
+
+export default memo(AnimatedCounter);

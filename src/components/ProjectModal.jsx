@@ -5,6 +5,7 @@ import { X, ExternalLink, CheckCircle, Calendar, UserCheck, Maximize2, Layers, C
 import { GithubIcon } from './SocialIcons';
 
 export default function ProjectModal({ project, isOpen, onClose }) {
+  /** @type {[{ src: string, title?: string | null, caption?: string | null } | null, React.Dispatch<React.SetStateAction<{ src: string, title?: string | null, caption?: string | null } | null>>]} */
   const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
 
   useEffect(() => {

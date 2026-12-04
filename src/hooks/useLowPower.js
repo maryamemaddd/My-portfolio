@@ -22,7 +22,8 @@ const checkLowPower = () => {
   }
 
   // 4. Low RAM memory (Chrome/Edge deviceMemory in GB)
-  if (navigator.deviceMemory && navigator.deviceMemory <= 4) {
+  const nav = /** @type {Navigator & { deviceMemory?: number }} */ (navigator);
+  if (nav.deviceMemory && nav.deviceMemory <= 4) {
     return true;
   }
 

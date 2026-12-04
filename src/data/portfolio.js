@@ -7,6 +7,46 @@
  * Components will automatically hide buttons or sections if fields are empty.
  */
 
+/**
+ * @typedef {Object} PipelineStep
+ * @property {number} step
+ * @property {string} title
+ * @property {string} [subtitle]
+ * @property {string} description
+ *
+ * @typedef {Object} ProjectMetric
+ * @property {string} value
+ * @property {string} label
+ *
+ * @typedef {Object} PortfolioProject
+ * @property {string} id
+ * @property {string} title
+ * @property {string} shortTitle
+ * @property {string} category
+ * @property {boolean} featured
+ * @property {string} [badge]
+ * @property {string} [honorBadge]
+ * @property {string} role
+ * @property {string} period
+ * @property {string} image
+ * @property {string} githubUrl
+ * @property {string} liveUrl
+ * @property {string} description
+ * @property {string[]} highlights
+ * @property {string[]} technologies
+ * @property {string} [pipelineTitle]
+ * @property {PipelineStep[]} [pipelineSteps]
+ * @property {string} [problem]
+ * @property {string} [myContribution]
+ * @property {string} [challenges]
+ * @property {string} [learnings]
+ * @property {string} [results]
+ * @property {string} [datasetInfo]
+ * @property {string} [architectureNote]
+ * @property {Array<string|{image: string, title?: string, caption?: string}>} [gallery]
+ * @property {ProjectMetric[]} [metrics]
+ */
+
 // Import compressed WebP assets
 import genosceneCover from '../assets/projects/analyzer_preview.webp';
 import buyoraCover from '../assets/projects/buyora.webp';
@@ -190,6 +230,7 @@ export const skillsData = [
   }
 ];
 
+/** @type {PortfolioProject[]} */
 export const projectsData = [
   {
     id: "genoscene",

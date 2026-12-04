@@ -44,7 +44,9 @@ function getSharedObserver() {
   return sharedObserver;
 }
 
+/** @param {() => void} [onReveal] */
 export function useScrollReveal(onReveal) {
+  /** @type {React.MutableRefObject<any>} */
   const ref = useRef(null);
 
   useEffect(() => {

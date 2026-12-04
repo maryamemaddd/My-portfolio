@@ -44,6 +44,7 @@ function SectionSkeleton({ id, minHeight, title, badge }) {
 }
 
 export default function App() {
+  /** @type {React.MutableRefObject<HTMLDivElement | null>} */
   const progressBarRef = useRef(null);
 
   // Top progress bar with direct hardware-accelerated transform (Zero React re-renders)
