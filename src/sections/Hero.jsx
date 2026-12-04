@@ -176,22 +176,22 @@ export default memo(function Hero() {
               </div>
             </div>
 
-            {/* Floating Highlight Pills (Hidden on tiny screens to keep portrait clean) */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#11162B]/95 border border-amber-300/80 dark:border-amber-500/35 shadow-lg absolute -top-2 -left-4 animate-subtle-float">
+            {/* Floating Highlight Pills (Staggered around portrait with clear spacing) */}
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#11162B]/95 border border-amber-300/80 dark:border-amber-500/35 shadow-lg absolute -top-2 -left-6 animate-subtle-float">
               <Trophy className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
               <span className="text-xs font-bold text-slate-800 dark:text-amber-200">
                 4th / 6,500+ · DIGITOPIA
               </span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#11162B]/95 border border-indigo-200 dark:border-indigo-400/35 shadow-lg absolute bottom-3 -right-5 animate-subtle-float">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#11162B]/95 border border-indigo-200 dark:border-indigo-400/35 shadow-lg absolute top-14 -right-8 animate-subtle-float">
               <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-400" />
               <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                 AI/ML &amp; Full-Stack
               </span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#11162B]/95 border border-emerald-200 dark:border-emerald-500/35 shadow-lg absolute bottom-4 -left-5">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#11162B]/95 border border-emerald-200 dark:border-emerald-500/35 shadow-lg absolute -bottom-2 -left-4">
               <GraduationCap className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span className="text-xs font-bold text-slate-800 dark:text-emerald-200">
                 CS Grad · GPA 3.38 (A-)
