@@ -93,7 +93,8 @@ export default memo(function Contact() {
         {
           from_name: formData.name,
           from_email: formData.email,
-          subject: formData.subject,
+          reply_to: formData.email,
+          subject: formData.subject || `Portfolio Message from ${formData.name}`,
           message: formData.message,
           to_name: personalInfo.name,
         },
